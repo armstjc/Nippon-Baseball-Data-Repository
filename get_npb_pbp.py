@@ -661,6 +661,9 @@ def get_npb_pbp_by_season(season: int, month: int = None):
         # If there's nothing here, there's nothing to save.
         if len(pbp_df_arr) > 0:
             pbp_df = pd.concat(pbp_df_arr, ignore_index=True)
+            pbp_df = pbp_df.sort_values(
+                by=["season", "game_date", "game_id", "page"]
+            )
             pbp_df["last_updated"] = now.isoformat()
             pbp_df.to_csv(f"pbp/{season}-{m:02}_pbp.csv", index=False)
         else:
@@ -672,10 +675,10 @@ def get_npb_pbp_by_season(season: int, month: int = None):
 if __name__ == "__main__":
     now = datetime.now()
 
-    # f_year = 2019
+    # f_year = 2026
     # c_year = now.year + 1
 
-    # print("Getting NPB PBP data.")
+    print("Getting NPB PBP data.")
     # for i in range(f_year, c_year):
     #     get_npb_pbp_by_season(season=i)
     #     time.sleep(1)
