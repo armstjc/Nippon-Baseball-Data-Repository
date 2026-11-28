@@ -9,17 +9,13 @@ from utls import (
     convert_numeric,
     get_json_from_url,
     get_latest_season_year,
-    team_ids_list
+    team_ids_list,
 )
 
 logging.basicConfig(level=logging.WARNING)
 
 
-def get_ids_from_pa(
-    team_id: int,
-    pa: int,
-    find_batter: bool = True
-) -> list[str]:
+def get_ids_from_pa(team_id: int, pa: int, find_batter: bool = True) -> list[str]:
     "get a list of ids of players in a team with plate appearance >= pa"
     logging.info("Get list of ids")
 
@@ -29,8 +25,8 @@ def get_ids_from_pa(
     latest_season = get_latest_season_year()
 
     url = (
-        "https://spaia.jp/baseball/npb/api/" +
-        f"{player_type}_list?team={team_id}&year={latest_season}"
+        "https://spaia.jp/baseball/npb/api/"
+        + f"{player_type}_list?team={team_id}&year={latest_season}"
     )
     players_json = get_json_from_url(url)
     for player in players_json:
@@ -80,8 +76,8 @@ def get_player_stats(id_list: list[str], save_path: str):
 
     for player_id in id_list:
         url = (
-            "https://spaia.jp/baseball/npb/api/" +
-            f"hitting_stats_by_year?player_id={player_id}"
+            "https://spaia.jp/baseball/npb/api/"
+            + f"hitting_stats_by_year?player_id={player_id}"
         )
         json_data = get_json_from_url(url)
         player_dict = {"name": json_data[0]["Name"], "stats": {}}
