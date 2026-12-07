@@ -1,4 +1,4 @@
-name: Update NPB PBP
+name: Update NPB Draft Info
 on:
   schedule:
     - cron: "0 4 * * 0"
